@@ -255,6 +255,10 @@ pkgs.stdenvNoCC.mkDerivation {
       if [ "${variant}" == "${variants.video}" ]; then
         OPTIONS+=("''${IOS_VIDEO_OPTIONS[@]}")
       fi
+    elif [ "${os}" == "${oses.tvossimulator}" ]; then
+      # The simulator has the AudioUnit output too; without it libmpv has no
+      # audio output there and nothing can be tested.
+      OPTIONS+=("''${IOS_OPTIONS[@]}")
     fi
 
     meson setup build $src \
